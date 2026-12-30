@@ -1,0 +1,8 @@
+# Scan outputs and temporary artifacts
+*.gnmap
+*.nmap
+*.xml
+*.log
+*.tmp
+wget-log*
+10.0.2.8/

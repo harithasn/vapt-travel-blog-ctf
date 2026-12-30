@@ -1,0 +1,37 @@
+{
+  "target": {
+    "name": "Travel Blog (vulnma)",
+    "ip": "10.0.2.8",
+    "os": "Ubuntu 22.04.1 LTS"
+  },
+  "findings": [
+    {
+      "id": "VAPT-01",
+      "title": "Anonymous FTP Login Enabled",
+      "service": "ftp/21 (vsftpd 3.0.5)",
+      "evidence": "flag1.txt retrieved via anonymous FTP",
+      "remediation": "Disable anonymous_enable and enforce authenticated access."
+    },
+    {
+      "id": "VAPT-02",
+      "title": "Flag Exposed in HTML Source Comment",
+      "endpoint": "/pages/BlogPostComponent.html",
+      "evidence": "HTML comment in footer",
+      "remediation": "Remove secrets/flags from markup and enforce code review checks."
+    },
+    {
+      "id": "VAPT-03",
+      "title": "Exposed Robots and Config Endpoints",
+      "endpoints": ["/robots.txt", "/c0nf1g/"],
+      "evidence": "PHP 7.4.30 configuration/info exposed",
+      "remediation": "Remove or restrict phpinfo endpoints and block unauthorized paths."
+    },
+    {
+      "id": "VAPT-04",
+      "title": "Weak Admin Panel Controls",
+      "endpoint": "/4dm1n/",
+      "evidence": "Commented flag in source and Burp Suite inspection",
+      "remediation": "Enforce MFA, access controls, and remove debug comments."
+    }
+  ]
+}
